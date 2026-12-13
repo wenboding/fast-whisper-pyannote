@@ -7,7 +7,7 @@
 
 ## The paper
 
-The paper is in this repository: [`paper.pdf`](paper.pdf).
+The camera-ready PDF will be added to this repository once it is final.
 
 whisperX with pyannote is a widely used open-source stack for transcripts with speaker labels. The paper makes that
 stack faster without retraining any model:
