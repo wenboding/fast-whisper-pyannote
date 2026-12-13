@@ -1,4 +1,4 @@
-# Fast speaker-attributed transcription: pipeline and pyannote community-1 fork
+# Fast speaker-attributed transcription: pipeline and modified pyannote community-1
 
 > Code and experiment records for the paper **"Speeding Up the whisperX and pyannote Stack: Faster Speaker-Attributed
 > Transcription Without Retraining"** by Ningjia Duan, Hengyue Li, Hengrui Li and Wenbo Ding, accepted at the Second
