@@ -1,0 +1,33 @@
+{
+ "identical": true,
+ "exp": "20260830-1737_bcdver_amidev",
+ "other": "20260830-1630_p1_baseline_amidev",
+ "subdir": "rttm",
+ "n_files": 18,
+ "diff": {
+  "identical": [
+   "ami/ES2011a",
+   "ami/ES2011b",
+   "ami/ES2011c",
+   "ami/ES2011d",
+   "ami/IB4001",
+   "ami/IB4002",
+   "ami/IB4003",
+   "ami/IB4004",
+   "ami/IB4010",
+   "ami/IB4011",
+   "ami/IS1008a",
+   "ami/IS1008b",
+   "ami/IS1008c",
+   "ami/IS1008d",
+   "ami/TS3004a",
+   "ami/TS3004b",
+   "ami/TS3004c",
+   "ami/TS3004d"
+  ],
+  "different": [],
+  "only_a": [],
+  "only_b": []
+ },
+ "note": "18/18 RTTM sha256 identical vs 20260830-1630_p1_baseline_amidev"
+}

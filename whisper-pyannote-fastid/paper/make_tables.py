@@ -1589,7 +1589,7 @@ def tab_short_paper(exp: Path, out: Path, recs: dict) -> list[str]:
             r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-11}\cmidrule(lr){12-14}",
             r"diarizer & in mem. & speed-up & file & long & in mem. & speed-up & file & long & \hphantom{00}tier & long & Eval & Test & A4 \\"]   # \hphantom: evens out the two columns under the wider "VRAM (GB)"
     cap = (r"Diarization. Speed in seconds of compute per audio hour (lower is faster): audio in memory (median of 5 passes), "
-           r"file-path input, and one " + hours + r"-h file. Speed-up is over pyannote community-1 (pyannote.audio 4.0.7 as "
+           r"file-path input (one pass), and one " + hours + r"-h file. Speed-up is over pyannote community-1 (pyannote.audio 4.0.7 as "
            r"released), in memory; the pull requests are applied to it. VRAM: PyTorch peak memory on the speed tier and on the long "
            r"file, identical on the two GPUs. DER on AliMeeting Eval / Test and AISHELL-4 (A4); ``= community-1'': identical RTTMs.")
     # user, 2026-11-20: no table notes (they push the caption away from the table); what a note said is in the text
@@ -1640,7 +1640,7 @@ def tab_short_paper(exp: Path, out: Path, recs: dict) -> list[str]:
     cap = (r"Speaker-attributed transcription. Speed: seconds of compute per audio hour (s/h, audio in memory, median of 5 passes) "
            r"and speed-up over whisperX with pyannote community-1 (pyannote.audio 4.0.7). VRAM: peak GPU memory of the whole pipeline (GB). Accuracy on whole "
            r"meetings: \cpcer{} and attribution cost \Dcp{} = \cpcer{} $-$ CER (\%). The first four rows share the Whisper "
-           r"large-v3 weights.")
+           r"large-v3 weights. --: not run (DiariZen + Whisper beyond AliMeeting Eval) or not measured (VRAM of the cascades).")
     write(out, "short_e2e.tex", table(cap, "tab:e2e", "l rrr rrr rr rr rr", head, rows, star=True, colsep="2.4pt"))   # 13 columns: the widest table
 
     # ---- Table 3: the ASR stage alone (Whisper large-v3 with word timestamps)

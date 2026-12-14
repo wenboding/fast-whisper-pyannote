@@ -1,0 +1,7 @@
+{
+ "created": "2026-12-13",
+ "purpose": "Re-check, asked for by a reviewer, of the claim that the fast embedding path gives the same output as stock pyannote.audio 4.0.7 on 510 files of six corpora. Read-only comparison of existing runs; no model was run.",
+ "inputs": "six runs 20260830-17xx_bcdver_* (fast path, changes B-D) and six stock runs 20260830-*_p1_baseline_* (see recheck.py)",
+ "result": "RTTM 510/510 identical; exclusive RTTM 509/510 (voxconverse/ulriv: one 34 ms segment); hard clusters identical on 282 of the 294 files for which the stock run stored them (12 files: two speaker slots of 1 to 6 chunks swapped, RTTM unchanged); VoxConverse dev stock run stored no hard clusters",
+ "not covered": "change E (segmentation batch 128), file-path input, the RTX PRO 6000, later fork commits"
+}

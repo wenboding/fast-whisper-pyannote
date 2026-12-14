@@ -13,8 +13,9 @@ whisperX with pyannote is a widely used open-source stack for transcripts with s
 stack faster without retraining any model:
 
 - **The diarizer** is a fork of pyannote `speaker-diarization-community-1` that reorganises inference and keeps the
-  output. It is 2.60× faster on audio in memory and 11.8× faster on file-path input, with identical output on
-  510 of 510 files from six corpora.
+  output. It is 2.60× faster on audio in memory and 11.8× faster on file-path input, with identical diarization
+  files (RTTM) on 510 of 510 files from six corpora (per-file comparison:
+  [`experiments/20261213_identity_510_recheck/`](experiments/20261213_identity_510_recheck)).
 - **The pipeline** runs batched faster-whisper on clips that cover the whole file and uses Whisper's own word
   timestamps, so it needs no wav2vec2 alignment pass. On one RTX 5090 it needs 33.7 seconds of compute per audio
   hour, against 61.2 for whisperX with pyannote community-1 (1.82× faster) and 61.1 with pyannote 3.1.

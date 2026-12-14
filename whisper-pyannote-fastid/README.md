@@ -195,7 +195,9 @@ one token per CJK character, Latin/digit runs as tokens.
    `run_grid_d3.py --clips-version 2`); `scripts/speed_protocol.py` the speed protocol.
 4. **Baselines directly**: `python -m wpf.baselines.run_whisperx --diarization pyannote31|community1 --list files.tsv
    --out DIR [--language zh] [--batch-size 16]`; DiariZen and Paraformer runners (`--help`) run in environment B;
-   `wpf.segasr` chains RTTM → spans → per-segment ASR → `sdr.json`.
+   `wpf.segasr` chains RTTM → spans → per-segment ASR → `sdr.json`. The whisperX runner switches the fork's fast
+   embedding path off (`pipeline.fast_embeddings = False`, exact pyannote.audio 4.0.7 behaviour), so both whisperX
+   baselines run stock pyannote; the value in effect is written to `meta["diarization"]` of every output.
 
 Speed claims follow the protocol in `docs/REPORT_FULL.md` §4.5 (warm, in-memory, CUDA-synchronised, median of ≥ 3
 runs with bootstrap CI). Runs on a shared GPU carry no timing claims.

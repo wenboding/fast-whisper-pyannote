@@ -1,0 +1,188 @@
+{
+ "exp_id": "20260830-1748_bcdver_aishell4",
+ "slug": "bcdver_aishell4",
+ "purpose": "B/C/D corpus verification (fast on, rebased ac66e9f)",
+ "tier": "aishell4_test",
+ "parent": {
+  "id": "20260830-1700_p1_baseline_aishell4",
+  "path": "pyannote_work\\experiments\\20260830-1700_p1_baseline_aishell4",
+  "config_hash": "9a72bc555fc48c4c341f1d60aede2ec277a9dc6f4e01b498b417cfba858b4928"
+ },
+ "created": "2026-08-30T17:48:53",
+ "harness": {
+  "package_dir": "pyannote_work\\eval\\pyeval",
+  "version": "0.1.0"
+ },
+ "upstream": {
+  "path": "pyannote_work\\wt\\fastemb",
+  "commit": "ac66e9f903f56b0d542494d73c475500a6d973b2",
+  "branch": "feat/speed-fast-embeddings",
+  "describe": "4.0.7-5-gac66e9f",
+  "dirty": false,
+  "dirty_files": [],
+  "diff_sha256": null
+ },
+ "pip_freeze_sha256": "0d50d1c7c7aa0000366b6251ba826c920f777df9fcb7757bb67cae3be450bd86",
+ "model_config_path": "pyannote_work\\models\\speaker-diarization-community-1\\config.yaml",
+ "models": {
+  "config.yaml": "5ce2bfa9a938dc132cec1172592d65173cbb8f444ea1e4133f10f9391de155be",
+  "embedding/pytorch_model.bin": "6f10ff60898a1d185fa22e1d11e0bfa8a92efec811f11bca48cb8cafebefd929",
+  "plda/plda.npz": "9b77bcd840692710dd3496f62ecfeed8d8e5f002fd991b785079b244eab7d255",
+  "plda/xvec_transform.npz": "325f1ce8e48f7e55e9c8aa47e05d2766b7c48c4b25b8de8dd751e7a4cc5fbe8f",
+  "segmentation/pytorch_model.bin": "7ad24338d844fb95985486eb1a464e32d229f6d7a03c9abe60f978bacf3f816e"
+ },
+ "runtime": {
+  "python": "3.11.2",
+  "executable": "pyannote_work\\venv\\Scripts\\python.exe",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "env": {
+   "USE_TF": "0",
+   "PYANNOTE_METRICS_ENABLED": "false",
+   "HF_HUB_OFFLINE": "1",
+   "PYANNOTE_FFMPEG_DLL_DIR": "pyannote_work\\ffmpeg71\\bin",
+   "CUBLAS_WORKSPACE_CONFIG": null,
+   "PYTHONPATH": "pyannote_work/wt/fastemb/src;eval",
+   "PYEVAL_UPSTREAM_DIR": "pyannote_work/wt/fastemb"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": {
+   "available": true,
+   "version": "12.8",
+   "cudnn": 91002,
+   "device_name": "NVIDIA GeForce RTX 5090",
+   "tf32_matmul": false,
+   "tf32_cudnn": true
+  },
+  "torchaudio": "2.8.0+cu128",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "pyannote.audio": "4.0.7",
+  "pyannote.audio_file": "pyannote_work\\wt\\fastemb\\src\\pyannote\\audio\\__init__.py",
+  "pyannote.core": "6.0.1",
+  "pyannote.metrics": "4.1",
+  "sklearn": "1.9.0",
+  "torchcodec_available": true
+ },
+ "paths": {
+  "work_dir": "pyannote_work",
+  "data_dir": "pyannote_work\\data",
+  "experiments_dir": "pyannote_work\\experiments",
+  "ffmpeg_dll_dir": "pyannote_work\\ffmpeg71\\bin"
+ },
+ "argv": [
+  "pyannote_work\\eval\\pyeval\\run.py",
+  "--tier",
+  "aishell4_test",
+  "--exp",
+  "bcdver_aishell4",
+  "--purpose",
+  "B/C/D corpus verification (fast on, rebased ac66e9f)",
+  "--parent",
+  "20260830-1700_p1_baseline_aishell4",
+  "--set",
+  "fast_embeddings=true"
+ ],
+ "config_hash": "003b09d432dea5f6bfc02745e57ff65caaefb1738801aa6dc9e76eaf3c05799f",
+ "tier_resolved": "aishell4_test",
+ "tier_protected": true,
+ "files": [
+  "aishell4/test/L_R003S01C02",
+  "aishell4/test/L_R003S02C02",
+  "aishell4/test/L_R003S03C02",
+  "aishell4/test/L_R003S04C02",
+  "aishell4/test/L_R004S01C01",
+  "aishell4/test/L_R004S02C01",
+  "aishell4/test/L_R004S03C01",
+  "aishell4/test/L_R004S06C01",
+  "aishell4/test/M_R003S01C01",
+  "aishell4/test/M_R003S02C01",
+  "aishell4/test/M_R003S04C01",
+  "aishell4/test/M_R003S05C01",
+  "aishell4/test/S_R003S01C01",
+  "aishell4/test/S_R003S02C01",
+  "aishell4/test/S_R003S03C01",
+  "aishell4/test/S_R003S04C01",
+  "aishell4/test/S_R004S01C01",
+  "aishell4/test/S_R004S02C01",
+  "aishell4/test/S_R004S03C01",
+  "aishell4/test/S_R004S04C01"
+ ],
+ "status": "done",
+ "pipeline": {
+  "pipeline_class": "pyannote.audio.pipelines.SpeakerDiarization",
+  "constructor_kwargs": {
+   "clustering": "VBxClustering",
+   "segmentation": {
+    "checkpoint": "pyannote_work\\models\\speaker-diarization-community-1",
+    "revision": null,
+    "subfolder": "segmentation",
+    "token": "<redacted>",
+    "cache_dir": null
+   },
+   "segmentation_batch_size": 32,
+   "embedding": {
+    "checkpoint": "pyannote_work\\models\\speaker-diarization-community-1",
+    "revision": null,
+    "subfolder": "embedding",
+    "token": "<redacted>",
+    "cache_dir": null
+   },
+   "embedding_batch_size": 32,
+   "embedding_exclude_overlap": true,
+   "plda": {
+    "checkpoint": "pyannote_work\\models\\speaker-diarization-community-1",
+    "revision": null,
+    "subfolder": "plda",
+    "token": "<redacted>",
+    "cache_dir": null
+   },
+   "fast_embeddings": true,
+   "token": "<redacted>",
+   "cache_dir": null
+  },
+  "instantiate_params": {
+   "clustering": {
+    "threshold": 0.6,
+    "Fa": 0.07,
+    "Fb": 0.8
+   },
+   "segmentation": {
+    "min_duration_off": 0.0
+   }
+  },
+  "parameters": {
+   "segmentation": {
+    "min_duration_off": 0.0
+   },
+   "clustering": {
+    "threshold": 0.6,
+    "Fa": 0.07,
+    "Fb": 0.8
+   }
+  },
+  "device": "cuda",
+  "load_s": 0.815,
+  "pyannote_audio_file": "pyannote_work\\wt\\fastemb\\src\\pyannote\\audio\\__init__.py",
+  "pyannote_audio_version": "4.0.7",
+  "editable_upstream": true,
+  "model_config_path": "pyannote_work\\models\\speaker-diarization-community-1\\config.yaml",
+  "apply_kwargs": {},
+  "decode_path": "in-memory",
+  "autocast": false,
+  "warmup": true,
+  "capture": [
+   "embeddings"
+  ]
+ },
+ "summary": {
+  "n_files": 20,
+  "total_audio_s": 45811.093,
+  "total_s": 132.097,
+  "s_per_hour": 10.38,
+  "median_s_per_hour": 10.38,
+  "peak_vram_mb": 1690.5,
+  "n_warnings": 0
+ },
+ "n_rttm": 20,
+ "finished": "2026-08-30T17:51:09"
+}

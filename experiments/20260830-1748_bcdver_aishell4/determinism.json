@@ -1,0 +1,35 @@
+{
+ "identical": true,
+ "exp": "20260830-1748_bcdver_aishell4",
+ "other": "20260830-1700_p1_baseline_aishell4",
+ "subdir": "rttm",
+ "n_files": 20,
+ "diff": {
+  "identical": [
+   "aishell4/L_R003S01C02",
+   "aishell4/L_R003S02C02",
+   "aishell4/L_R003S03C02",
+   "aishell4/L_R003S04C02",
+   "aishell4/L_R004S01C01",
+   "aishell4/L_R004S02C01",
+   "aishell4/L_R004S03C01",
+   "aishell4/L_R004S06C01",
+   "aishell4/M_R003S01C01",
+   "aishell4/M_R003S02C01",
+   "aishell4/M_R003S04C01",
+   "aishell4/M_R003S05C01",
+   "aishell4/S_R003S01C01",
+   "aishell4/S_R003S02C01",
+   "aishell4/S_R003S03C01",
+   "aishell4/S_R003S04C01",
+   "aishell4/S_R004S01C01",
+   "aishell4/S_R004S02C01",
+   "aishell4/S_R004S03C01",
+   "aishell4/S_R004S04C01"
+  ],
+  "different": [],
+  "only_a": [],
+  "only_b": []
+ },
+ "note": "20/20 RTTM sha256 identical vs 20260830-1700_p1_baseline_aishell4"
+}

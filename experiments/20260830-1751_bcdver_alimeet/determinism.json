@@ -1,0 +1,23 @@
+{
+ "identical": true,
+ "exp": "20260830-1751_bcdver_alimeet",
+ "other": "20260830-1706_p1_baseline_alimeeting",
+ "subdir": "rttm",
+ "n_files": 8,
+ "diff": {
+  "identical": [
+   "alimeeting/R8001_M8004",
+   "alimeeting/R8003_M8001",
+   "alimeeting/R8007_M8010",
+   "alimeeting/R8007_M8011",
+   "alimeeting/R8008_M8013",
+   "alimeeting/R8009_M8018",
+   "alimeeting/R8009_M8019",
+   "alimeeting/R8009_M8020"
+  ],
+  "different": [],
+  "only_a": [],
+  "only_b": []
+ },
+ "note": "8/8 RTTM sha256 identical vs 20260830-1706_p1_baseline_alimeeting"
+}

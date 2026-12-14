@@ -5,7 +5,7 @@ A fork of [pyannote.audio](https://github.com/pyannote/pyannote-audio) **4.0.7**
 
 | Feature | What it does | Output class | Status |
 |---|---|---|---|
-| **Fast embedding path** (`fast_embeddings`) | One trunk forward per 10 s chunk, masked pooling for the 3 speaker slots, inactive chunks skipped, one device-to-host copy. Plus decode/resample **once** per file (`_ensure_waveform`). | *diarization-output-preserving*: RTTMs, exclusive RTTMs, hard clusters and speaker counts identical to 4.0.7 on 510/510 files across six corpora; embeddings drift ≤ 5e-6 (cuDNN batch-position effect) | **default ON in this release branch** (`fast_embeddings=False` reproduces 4.0.7 bit-for-bit) |
+| **Fast embedding path** (`fast_embeddings`) | One trunk forward per 10 s chunk, masked pooling for the 3 speaker slots, inactive chunks skipped, one device-to-host copy. Plus decode/resample **once** per file (`_ensure_waveform`). | *diarization-output-preserving*: RTTMs and speaker counts identical to 4.0.7 on 510/510 files across six corpora (exclusive RTTMs on 509/510: one 34 ms segment differs on one file); embeddings drift ≤ 5e-6 (cuDNN batch-position effect) | **default ON in this release branch** (`fast_embeddings=False` reproduces 4.0.7 bit-for-bit) |
 | **`segmentation_batch_size: 128`** | Larger segmentation batches | bit-exact (`array_equal`) | config-only; set it in your `config.yaml` or constructor |
 | **Speaker identification** (`Voiceprint`, `Identify`) | Enrol a voiceprint from a ≤ 30 s single-speaker clip; diarize, then match diarized speakers against a roster with exclusive (Hungarian) one-to-one assignment; unknown speakers keep `SPEAKER_XX` | overlay only: the diarization is byte-identical with and without a roster | shipped (cosine backend, uncalibrated placeholder confidence); calibrated confidence / `operating_point="far1"` exist on the research branch `feat/ident-calib` (task C1b) but are **not merged** into this branch |
 | **Speaker-count guards** (`VBxClusteringV2`) | `min_cluster_mass`, `min_cluster_duration`, orphan re-assignment on top of VBx | output-changing; byte-identical to stock at the default (zero) guards | opt-in via `clustering: VBxClusteringV2` |
@@ -174,8 +174,10 @@ Hook steps emitted by `apply` (for `TimingHook`/progress): `segmentation`, `spea
 
 - **Legacy path (`fast_embeddings=False`)**: bit-exact with pyannote.audio 4.0.7 (embeddings, centroids,
   RTTMs), re-verified after every merge on a 5-file smoke tier.
-- **Fast path**: RTTM / exclusive RTTM / hard-cluster / speaker-count identity on VoxConverse dev+test, AMI dev+test,
-  AISHELL-4 test, AliMeeting eval (510 files, 99.5 h); 0 NaN/Inf over 1.06 M embedding rows; max cosine error
+- **Fast path**: RTTM / speaker-count identity on VoxConverse dev+test, AMI dev+test,
+  AISHELL-4 test, AliMeeting eval (510 files, 99.5 h; segmentation batch 32, audio in memory). The exclusive RTTM is
+  identical on 509/510 files (one 34 ms segment on one file) and the hard clusters on 282 of the 294 files compared
+  (on the other 12, two speaker slots of a few chunks are swapped and the RTTM is unchanged; re-check of 2026-12-13); 0 NaN/Inf over 1.06 M embedding rows; max cosine error
   3.6e-7; centroids within 5.6e-7. The residual embedding drift (≤ ~5e-6) is a cuDNN batch-position effect and is
   present in stock 4.0.7 whenever the batch composition changes.
 - **Lever A (decode once)**: bit-exact on 16 kHz PCM input; for other sample rates the whole-file resample differs

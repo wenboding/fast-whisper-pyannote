@@ -1,0 +1,210 @@
+{
+ "what": "per-file SHA-256 comparison of the fast embedding path (changes B-D) with stock pyannote.audio 4.0.7",
+ "conditions": "speaker-diarization-community-1, fast_embeddings on, segmentation batch 32 (stock value; change E is not part of this check), audio in memory, fp32, RTX 5090, number of speakers not given; fork code of 2026-08-30",
+ "total": {
+  "rttm": "510/510",
+  "rttm_exclusive": "509/510"
+ },
+ "hard_clusters_note": "per-chunk cluster assignments, compared where the stock run stored them; where they differ, two speaker slots of a chunk are swapped and the RTTM is unchanged",
+ "corpora": [
+  {
+   "corpus": "VoxConverse dev",
+   "fast_run": "20260830-1733_bcdver_voxdev",
+   "stock_run": "20260830-1115_p1_baseline_voxdev",
+   "purpose_of_fast_run": "B/C/D corpus verification (fast on, rebased ac66e9f)",
+   "rttm": {
+    "n_files": 216,
+    "identical": 216,
+    "different": [],
+    "hash_source": [
+     "files"
+    ]
+   },
+   "rttm_exclusive": {
+    "n_files": 216,
+    "identical": 215,
+    "different": [
+     "voxconverse/ulriv"
+    ],
+    "hash_source": [
+     "files"
+    ],
+    "diff_stock_to_fast": {
+     "voxconverse/ulriv": [
+      "--- stock",
+      "+++ fast",
+      "@@ -40,5 +40,3 @@",
+      " SPEAKER ulriv 1 256.430 6.294 <NA> <NA> SPEAKER_02 <NA> <NA>",
+      "-SPEAKER ulriv 1 262.724 1.249 <NA> <NA> SPEAKER_01 <NA> <NA>",
+      "-SPEAKER ulriv 1 263.973 0.034 <NA> <NA> SPEAKER_02 <NA> <NA>",
+      "-SPEAKER ulriv 1 264.007 0.624 <NA> <NA> SPEAKER_01 <NA> <NA>",
+      "+SPEAKER ulriv 1 262.724 1.907 <NA> <NA> SPEAKER_01 <NA> <NA>",
+      " SPEAKER ulriv 1 264.631 1.333 <NA> <NA> SPEAKER_02 <NA> <NA>"
+     ]
+    }
+   },
+   "hard_clusters": {
+    "n_files": 216,
+    "not_stored_in_stock_run": 216,
+    "identical": 0,
+    "different": {}
+   }
+  },
+  {
+   "corpus": "VoxConverse test",
+   "fast_run": "20260830-1739_bcdver_voxtest",
+   "stock_run": "20260830-1641_p1_baseline_voxtest",
+   "purpose_of_fast_run": "B/C/D corpus verification (fast on, rebased ac66e9f)",
+   "rttm": {
+    "n_files": 232,
+    "identical": 232,
+    "different": [],
+    "hash_source": [
+     "files"
+    ]
+   },
+   "rttm_exclusive": {
+    "n_files": 232,
+    "identical": 232,
+    "different": [],
+    "hash_source": [
+     "files"
+    ]
+   },
+   "hard_clusters": {
+    "n_files": 232,
+    "not_stored_in_stock_run": 0,
+    "identical": 229,
+    "different": {
+     "voxconverse/dzxut": "2 of 525 entries",
+     "voxconverse/thnuq": "2 of 3576 entries",
+     "voxconverse/vzuru": "2 of 3576 entries"
+    }
+   }
+  },
+  {
+   "corpus": "AMI dev",
+   "fast_run": "20260830-1737_bcdver_amidev",
+   "stock_run": "20260830-1630_p1_baseline_amidev",
+   "purpose_of_fast_run": "B/C/D corpus verification (fast on, rebased ac66e9f)",
+   "rttm": {
+    "n_files": 18,
+    "identical": 18,
+    "different": [],
+    "hash_source": [
+     "files"
+    ]
+   },
+   "rttm_exclusive": {
+    "n_files": 18,
+    "identical": 18,
+    "different": [],
+    "hash_source": [
+     "files"
+    ]
+   },
+   "hard_clusters": {
+    "n_files": 18,
+    "not_stored_in_stock_run": 0,
+    "identical": 16,
+    "different": {
+     "ami/ES2011d": "2 of 5922 entries",
+     "ami/IB4003": "2 of 6045 entries"
+    }
+   }
+  },
+  {
+   "corpus": "AMI test",
+   "fast_run": "20260830-1747_bcdver_amitest",
+   "stock_run": "20260830-1634_p1_baseline_amitest",
+   "purpose_of_fast_run": "B/C/D corpus verification (fast on, rebased ac66e9f)",
+   "rttm": {
+    "n_files": 16,
+    "identical": 16,
+    "different": [],
+    "hash_source": [
+     "files"
+    ]
+   },
+   "rttm_exclusive": {
+    "n_files": 16,
+    "identical": 16,
+    "different": [],
+    "hash_source": [
+     "files"
+    ]
+   },
+   "hard_clusters": {
+    "n_files": 16,
+    "not_stored_in_stock_run": 0,
+    "identical": 10,
+    "different": {
+     "ami/EN2002a": "2 of 6402 entries",
+     "ami/EN2002b": "6 of 5334 entries",
+     "ami/EN2002c": "2 of 8892 entries",
+     "ami/EN2002d": "12 of 6603 entries",
+     "ami/IS1009a": "2 of 2490 entries",
+     "ami/TS3003c": "2 of 7683 entries"
+    }
+   }
+  },
+  {
+   "corpus": "AISHELL-4 test",
+   "fast_run": "20260830-1748_bcdver_aishell4",
+   "stock_run": "20260830-1700_p1_baseline_aishell4",
+   "purpose_of_fast_run": "B/C/D corpus verification (fast on, rebased ac66e9f)",
+   "rttm": {
+    "n_files": 20,
+    "identical": 20,
+    "different": [],
+    "hash_source": [
+     "files"
+    ]
+   },
+   "rttm_exclusive": {
+    "n_files": 20,
+    "identical": 20,
+    "different": [],
+    "hash_source": [
+     "files"
+    ]
+   },
+   "hard_clusters": {
+    "n_files": 20,
+    "not_stored_in_stock_run": 0,
+    "identical": 20,
+    "different": {}
+   }
+  },
+  {
+   "corpus": "AliMeeting Eval",
+   "fast_run": "20260830-1751_bcdver_alimeet",
+   "stock_run": "20260830-1706_p1_baseline_alimeeting",
+   "purpose_of_fast_run": "B/C/D corpus verification (fast on, rebased ac66e9f)",
+   "rttm": {
+    "n_files": 8,
+    "identical": 8,
+    "different": [],
+    "hash_source": [
+     "files"
+    ]
+   },
+   "rttm_exclusive": {
+    "n_files": 8,
+    "identical": 8,
+    "different": [],
+    "hash_source": [
+     "files"
+    ]
+   },
+   "hard_clusters": {
+    "n_files": 8,
+    "not_stored_in_stock_run": 0,
+    "identical": 7,
+    "different": {
+     "alimeeting/R8007_M8010": "2 of 5544 entries"
+    }
+   }
+  }
+ ]
+}

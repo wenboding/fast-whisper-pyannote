@@ -72,8 +72,11 @@ measured runs each, CUDA-synchronised; measured on the **original 7-file tier, 2
 recording**): 24.53 → 9.25 s per audio hour, **2.65× median, bootstrap CI95 [2.60, 2.67]**. The paper quotes the
 public-tier value from the equal-footing R1 run below instead: stock 23.42 → fork 9.03 s per audio hour, **2.60×** on the 6
 public files (2.52 h). Output class:
-diarization-output-preserving — RTTM, exclusive RTTM, hard clusters and counts identical on 510/510 files
-(VoxConverse dev+test, AMI dev+test, AISHELL-4 test, AliMeeting eval); embedding drift ≤ 5e-6 is a cuDNN
+diarization-output-preserving — RTTM and speaker counts identical on 510/510 files
+(VoxConverse dev+test, AMI dev+test, AISHELL-4 test, AliMeeting eval). A re-check on 2026-12-13
+(`experiments/20261213_identity_510_recheck/`) found the exclusive RTTM identical on 509/510 files (one 34 ms segment
+on `voxconverse/ulriv`) and the hard clusters on 282 of the 294 files for which the stock run stored them (two speaker
+slots of a few chunks swapped on the other 12, RTTM unchanged). The check ran at segmentation batch 32 with audio in memory; embedding drift ≤ 5e-6 is a cuDNN
 batch-position effect also present in stock 4.0.7; `fast_embeddings=False` is bit-exact with 4.0.7.
 **Long-file check (E9, 2026-10-28, `20261028-1035_p10_longfile_public/rttm/`, a 2.52 h single file made by
 concatenating the 6 public speed-tier files, 14 speakers, 2,616 RTTM lines; it replaces the 2.95 h file of R4,
@@ -82,7 +85,7 @@ path at segmentation batch 32 is byte-identical to stock on this file, as are PR
 segmentation batch 128 one segment boundary moves by 17 ms (one segmentation frame; 1 of 2,616 lines, same speaker,
 start +17 ms, end unchanged), with the legacy embedding path at batch 128 reproducing the same single difference and
 the legacy path at batch 32 byte-identical (`rttm/lead_diag/diag.json`, `experiments/_e9_longfile_diag.py`). E was
-"bit-exact" on the probe files and on all 510 corpus files (≤ 50 min); on very long inputs it is output-preserving up
+"bit-exact" on the probe files (the 510-file check above ran at segmentation batch 32, so it does not cover E); on very long inputs it is output-preserving up
 to one frame of boundary jitter, and the identity claim for the embedding levers (B–D) stands at 2.5–3 h as well.
 
 **Relationship to upstream work (disclosure).** The core of lever B — one WeSpeaker trunk forward per chunk with the

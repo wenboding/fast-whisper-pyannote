@@ -5,6 +5,10 @@ Two systems (docs/FORMATS.md §6):
 * ``whisperx-pyannote31``  - whisperX + ``pyannote/speaker-diarization-3.1`` (production replica)
 * ``whisperx-community1``  - whisperX + community-1 stock (fork with all flags off == 4.0.7)
 
+Both baselines run the STOCK embedding path. The released fork turns its fast path on by default, so
+the constructor sets ``fast_embeddings = False`` on the pyannote pipeline (exact 4.0.7 behaviour) and
+the value in effect is written to ``meta["diarization"]`` and to the log.
+
 Replicates ``backup/current_methods/whisperX_transcribe_audio_chinese.py`` (the production
 script) for everything that decides the transcript and the diarization:
 
@@ -523,6 +527,8 @@ class WhisperXBaseline:
         self._sync()
         t2 = time.perf_counter()
         self.diar = DiarizationPipeline(model_name=self.diarization_model, token=None, device=device)
+        # A baseline must not use the fork's fast embedding path (on by default in the released fork).
+        self.fast_embeddings = self._force_stock_embedding_path()
         self._sync()
         t3 = time.perf_counter()
         self.load_s = t3 - t0
@@ -555,6 +561,20 @@ class WhisperXBaseline:
             "attribution": "assign_word_speakers fill_nearest=False",
         }
 
+    def _force_stock_embedding_path(self) -> Optional[bool]:
+        """Switch the fork's fast embedding path off and return the value now in effect.
+
+        Returns ``None`` on a pyannote.audio without the switch (stock 4.0.7 has one path only).
+        """
+        pipe = getattr(self.diar, "model", None)  # whisperX keeps the pyannote pipeline in .model
+        if pipe is None or not hasattr(pipe, "fast_embeddings"):
+            logger.info("%s: pyannote pipeline has no fast_embeddings switch (stock path)", self.system)
+            return None
+        pipe.fast_embeddings = False
+        value = bool(pipe.fast_embeddings)
+        logger.info("%s: fast_embeddings=%s (stock embedding path)", self.system, value)
+        return value
+
     def _build_static_meta(self) -> dict[str, Any]:
         torch = self._torch
         cfg = self.config()
@@ -576,13 +596,13 @@ class WhisperXBaseline:
                 f"{_hf_revision('pyannote/wespeaker-voxceleb-resnet34-LM', 'pytorch_model.bin')}",
             }
             diar_desc = (f"{PYANNOTE31_ID} via whisperx DiarizationPipeline on pyannote.audio "
-                         f"{_pkg_version('pyannote.audio')} (fork {fork.get('commit')}, all flags default)")
+                         f"{_pkg_version('pyannote.audio')} (fork {fork.get('commit')}, fast_embeddings={self.fast_embeddings})")
         else:
             diar_models = {"pipeline": "pyannote/speaker-diarization-community-1 (local copy)",
                            "config_path": self.diarization_model,
                            "config_sha256": _sha256_file(Path(self.diarization_model))}
             diar_desc = (f"community-1 stock via whisperx DiarizationPipeline on pyannote.audio "
-                         f"{_pkg_version('pyannote.audio')} (fork {fork.get('commit')}, all flags off == 4.0.7)")
+                         f"{_pkg_version('pyannote.audio')} (fork {fork.get('commit')}, fast_embeddings={self.fast_embeddings}, all flags off == 4.0.7)")
 
         device_desc = self.device
         if self._cuda:

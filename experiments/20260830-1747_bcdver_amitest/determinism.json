@@ -1,0 +1,31 @@
+{
+ "identical": true,
+ "exp": "20260830-1747_bcdver_amitest",
+ "other": "20260830-1634_p1_baseline_amitest",
+ "subdir": "rttm",
+ "n_files": 16,
+ "diff": {
+  "identical": [
+   "ami/EN2002a",
+   "ami/EN2002b",
+   "ami/EN2002c",
+   "ami/EN2002d",
+   "ami/ES2004a",
+   "ami/ES2004b",
+   "ami/ES2004c",
+   "ami/ES2004d",
+   "ami/IS1009a",
+   "ami/IS1009b",
+   "ami/IS1009c",
+   "ami/IS1009d",
+   "ami/TS3003a",
+   "ami/TS3003b",
+   "ami/TS3003c",
+   "ami/TS3003d"
+  ],
+  "different": [],
+  "only_a": [],
+  "only_b": []
+ },
+ "note": "16/16 RTTM sha256 identical vs 20260830-1634_p1_baseline_amitest"
+}

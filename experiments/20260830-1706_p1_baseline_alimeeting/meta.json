@@ -1,0 +1,167 @@
+{
+ "exp_id": "20260830-1706_p1_baseline_alimeeting",
+ "slug": "p1_baseline_alimeeting",
+ "purpose": "P1.3 baseline AliMeeting eval (far_ch0)",
+ "tier": "alimeeting_eval",
+ "parent": null,
+ "created": "2026-08-30T17:06:30",
+ "harness": {
+  "package_dir": "pyannote_work\\eval\\pyeval",
+  "version": "0.1.0"
+ },
+ "upstream": {
+  "path": "pyannote_work\\upstream\\pyannote-audio",
+  "commit": "b4cd7317af015f04379caa639e25c1b60d64d8e7",
+  "branch": "work/main",
+  "describe": "4.0.7-2-gb4cd731",
+  "dirty": false,
+  "dirty_files": [],
+  "diff_sha256": null
+ },
+ "pip_freeze_sha256": "57ce3b78c30d746fd0fb7427eef4a419653387c8e58c6edb98dbe2d40f2f6c54",
+ "model_config_path": "pyannote_work\\models\\speaker-diarization-community-1\\config.yaml",
+ "models": {
+  "config.yaml": "5ce2bfa9a938dc132cec1172592d65173cbb8f444ea1e4133f10f9391de155be",
+  "embedding/pytorch_model.bin": "6f10ff60898a1d185fa22e1d11e0bfa8a92efec811f11bca48cb8cafebefd929",
+  "plda/plda.npz": "9b77bcd840692710dd3496f62ecfeed8d8e5f002fd991b785079b244eab7d255",
+  "plda/xvec_transform.npz": "325f1ce8e48f7e55e9c8aa47e05d2766b7c48c4b25b8de8dd751e7a4cc5fbe8f",
+  "segmentation/pytorch_model.bin": "7ad24338d844fb95985486eb1a464e32d229f6d7a03c9abe60f978bacf3f816e"
+ },
+ "runtime": {
+  "python": "3.11.2",
+  "executable": "pyannote_work\\venv\\Scripts\\python.exe",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "env": {
+   "USE_TF": "0",
+   "PYANNOTE_METRICS_ENABLED": "false",
+   "HF_HUB_OFFLINE": "1",
+   "PYANNOTE_FFMPEG_DLL_DIR": "pyannote_work\\ffmpeg71\\bin",
+   "CUBLAS_WORKSPACE_CONFIG": null,
+   "PYTHONPATH": "eval",
+   "PYEVAL_UPSTREAM_DIR": null
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": {
+   "available": true,
+   "version": "12.8",
+   "cudnn": 91002,
+   "device_name": "NVIDIA GeForce RTX 5090",
+   "tf32_matmul": false,
+   "tf32_cudnn": true
+  },
+  "torchaudio": "2.8.0+cu128",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "pyannote.audio": "4.0.7",
+  "pyannote.audio_file": "pyannote_work\\upstream\\pyannote-audio\\src\\pyannote\\audio\\__init__.py",
+  "pyannote.core": "6.0.1",
+  "pyannote.metrics": "4.1",
+  "sklearn": "1.9.0",
+  "torchcodec_available": true
+ },
+ "paths": {
+  "work_dir": "pyannote_work",
+  "data_dir": "pyannote_work\\data",
+  "experiments_dir": "pyannote_work\\experiments",
+  "ffmpeg_dll_dir": "pyannote_work\\ffmpeg71\\bin"
+ },
+ "argv": [
+  "pyannote_work\\eval\\pyeval\\run.py",
+  "--tier",
+  "alimeeting_eval",
+  "--exp",
+  "p1_baseline_alimeeting",
+  "--purpose",
+  "P1.3 baseline AliMeeting eval (far_ch0)"
+ ],
+ "config_hash": "9a72bc555fc48c4c341f1d60aede2ec277a9dc6f4e01b498b417cfba858b4928",
+ "tier_resolved": "alimeeting_eval",
+ "tier_protected": true,
+ "files": [
+  "alimeeting/eval/R8001_M8004",
+  "alimeeting/eval/R8003_M8001",
+  "alimeeting/eval/R8007_M8010",
+  "alimeeting/eval/R8007_M8011",
+  "alimeeting/eval/R8008_M8013",
+  "alimeeting/eval/R8009_M8018",
+  "alimeeting/eval/R8009_M8019",
+  "alimeeting/eval/R8009_M8020"
+ ],
+ "status": "done",
+ "pipeline": {
+  "pipeline_class": "pyannote.audio.pipelines.SpeakerDiarization",
+  "constructor_kwargs": {
+   "clustering": "VBxClustering",
+   "segmentation": {
+    "checkpoint": "pyannote_work\\models\\speaker-diarization-community-1",
+    "revision": null,
+    "subfolder": "segmentation",
+    "token": "<redacted>",
+    "cache_dir": null
+   },
+   "segmentation_batch_size": 32,
+   "embedding": {
+    "checkpoint": "pyannote_work\\models\\speaker-diarization-community-1",
+    "revision": null,
+    "subfolder": "embedding",
+    "token": "<redacted>",
+    "cache_dir": null
+   },
+   "embedding_batch_size": 32,
+   "embedding_exclude_overlap": true,
+   "plda": {
+    "checkpoint": "pyannote_work\\models\\speaker-diarization-community-1",
+    "revision": null,
+    "subfolder": "plda",
+    "token": "<redacted>",
+    "cache_dir": null
+   },
+   "token": "<redacted>",
+   "cache_dir": null
+  },
+  "instantiate_params": {
+   "clustering": {
+    "threshold": 0.6,
+    "Fa": 0.07,
+    "Fb": 0.8
+   },
+   "segmentation": {
+    "min_duration_off": 0.0
+   }
+  },
+  "parameters": {
+   "segmentation": {
+    "min_duration_off": 0.0
+   },
+   "clustering": {
+    "threshold": 0.6,
+    "Fa": 0.07,
+    "Fb": 0.8
+   }
+  },
+  "device": "cuda",
+  "load_s": 0.789,
+  "pyannote_audio_file": "pyannote_work\\upstream\\pyannote-audio\\src\\pyannote\\audio\\__init__.py",
+  "pyannote_audio_version": "4.0.7",
+  "editable_upstream": true,
+  "model_config_path": "pyannote_work\\models\\speaker-diarization-community-1\\config.yaml",
+  "apply_kwargs": {},
+  "decode_path": "in-memory",
+  "autocast": false,
+  "warmup": true,
+  "capture": [
+   "embeddings"
+  ]
+ },
+ "summary": {
+  "n_files": 8,
+  "total_audio_s": 15138.215,
+  "total_s": 103.807,
+  "s_per_hour": 24.69,
+  "median_s_per_hour": 24.38,
+  "peak_vram_mb": 1628.8,
+  "n_warnings": 0
+ },
+ "n_rttm": 8,
+ "finished": "2026-08-30T17:08:16"
+}
